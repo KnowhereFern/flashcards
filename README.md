@@ -5,9 +5,9 @@ Flashcard study app for four certification exams, served via GitHub Pages:
 | Exam | Vendor | Questions |
 |---|---|---|
 | **CCA-F / CCAR-F** — Claude Certified Architect: Foundations | Anthropic | 134 |
-| **AI-500** — Designing & Implementing Multi-Agent AI Solutions | Microsoft | 95 |
+| **AI-500** — Designing & Implementing Multi-Agent AI Solutions | Microsoft | 104 |
 | **AI-103** — Developing AI Apps and Agents on Azure | Microsoft | 182 |
-| **CIS-DF** — Certified Implementation Specialist: Data Foundations (CMDB & CSDM) | ServiceNow | 249 |
+| **CIS-DF** — Certified Implementation Specialist: Data Foundations (CMDB & CSDM) | ServiceNow | 257 |
 
 **Study it here:** https://knowherefern.github.io/flashcards/ — on iPhone, open in Safari and use Share > Add to Home Screen. It installs as an app with its own icon, runs offline, and resumes where you left off.
 
@@ -32,15 +32,17 @@ Flashcard study app for four certification exams, served via GitHub Pages:
 
 ## Data provenance
 
-- **CCA-F**: 134-question community dump (itexams.com), fact-checked against official Anthropic/MCP docs on 2026-11-09 — no answer-key discrepancies found in the fact-sensitive subset. The original standalone exam page with per-question `verified`/`confidence` metadata is archived at `docs/cca-f.html`. Exam is live as CCAR-F on Pearson VUE; the Dec 7 2026 content update does not affect it.
-- **AI-500 (95 questions)**: itexams/ExamTopics/freecram/certlibrary/Braindump2go multi-source scrape, merged 2026-11-10 with ExamCademy's verified 92-question bank (includes per-question explanations). Full itexams pool is 107; a few hotspot/drag-drop items are image-only.
-- **AI-103 (182 questions)**: guest-harvested 2026-11-16 from ExamCademy per-question pages (`/exams/microsoft/ai-103/q/<n>-<slug>`, 308 redirects to canonical slug; data parsed from the Next.js RSC payload). 185 numbered slots → 182 questions captured (153/160/163 unavailable); formats: 122 multiple-choice, 35 dropdown, 15 drag-drop, 10 yes/no statement sets. 51 missing explanations were backfilled from the same RSC payload on 2026-11-19 (182/182 now have explanations); question images are rendered inline from their Markdown sources. ExamCademy questions are community-maintained/verified; not an official dump — for study/calibration only; cross-check against official Microsoft Learn/skills measured.
-- **CIS-DF (249 questions)**: itexams/GitHub-pool scrape (204) merged 2026-11-10 with ExamCademy's verified 259-question bank; union deduped by content → 249 unique. itexams advertises a 283-question pool; remaining slots may be retired/duplicate variants.
-- Answer keys are community recalls (ExamCademy keys are community-voted with explanations) — treat as calibration, not truth. AI-500 is a brand-new exam; expect the dump to evolve, re-scrape periodically.
+All four banks were merged and verified on **2026-12-05** (see SCRAPING-NOTES.md). Local `n` numbering is preserved everywhere — progress stored in localStorage keys on it. ExamCademy stays the primary source (guest-harvest of `/exams/<provider>/<exam>/q/<n>-<slug>` RSC payloads); itexams/ExamTopics/freecram/certlibrary are kept as cross-check sources. Answer keys are community recalls (ExamCademy keys are community-voted with explanations) — treat as calibration, not truth.
+
+- **CIS-DF (257 questions)**: 249 original (246 matched to the 248-`ok` source pool; 9 unmatched locals documented below) + 8 appended (n=269–276). 11 answer conflicts vs local keys kept local (n=28,40,53,80,104,126,150,165,167,182,202). 9 local questions have no source counterpart but keep real answers/explanations (n=39,60,81,187,264,265,266,267,268). Legacy gaps n=140 and n=144 have no source counterpart and no explanation — documented, not fabricated. Broken `$NN` explanation placeholders (n=14, n=195) were replaced with real explanations from the per-question pages.
+- **AI-500 (104 questions)**: 95 local entries + 9 appended from ExamCademy (n=176–184). 100/104 have real explanations; n=125,136,143,145 are image/statement variants with no source counterpart — kept, exp left blank. 18 answer conflicts vs local keys kept local (n=1,8,9,12,16,18,19,20,21,26,109,117,120,137,139,140,141,142). All 44 questions that had empty domains were filled from the per-question topic badges; the remaining 4 unmatched locals keep empty domains.
+- **AI-103 (182 questions)**: 182/182 have real explanations (backfilled from the RSC payload). 60 visual (image-only) questions keep their images with empty answers, matching the CIS-DF drag-drop precedent. 162 mapped questions carry real domains from per-question topic badges; the 20 unmatched locals (9 verified as same questions as source, 5 distinct visuals, 6 distinct text variants) keep empty domains — documented, kept as-is. 4 answer conflicts vs local keys kept local (n=115,163,171,172).
+- **CCA-F (134 questions)**: 134/134 have real explanations (backfilled from the same per-question pages; broken `$NN` explanations resolved from the page HTML, incl. one broken local stem n=47, replaced with the real stem). 4 answer conflicts vs local keys kept local (n=25,n=38,n=44,n=66). All 134 locals verified against the 134-source bank; no appends needed.
+- Answer keys are community recalls — treat as calibration, not truth. AI-500 is a brand-new exam; expect the dump to evolve, re-scrape periodically.
 
 ## Adding / updating an exam
 
-Each `data-*.js` registers into `window.EXAM_DATA['<id>'] = { exam:{code,title,subtitle}, contexts:[], questions:[{n,domain,ctx,q,choices:{A..},answer:'D'|'BC',visual?,answerHtml?}] }`. Update the array (or re-scrape), bump the asset query/`sw.js` `VER`, and push — Pages redeploys automatically.
+Each `data-*.js` registers into `window.EXAM_DATA['<id>'] = { exam:{code,title,subtitle}, contexts:[], questions:[{n,domain,ctx,q,choices:{A..},answer:'D'|'BC',visual?,answerHtml?}] }`. Update the array (or re-scrape), bump the asset query/`sw.js` `VER` (and `app-version` in `index.html`), and push — Pages redeploys automatically. See SCRAPING-NOTES.md for the merge/verification format.
 
 ## Tests
 
