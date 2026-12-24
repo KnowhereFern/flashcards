@@ -116,17 +116,18 @@ frame.onload=()=>{
     // Regression for the reported AI-103 "blank solution" cards: q19/q20 explanations must render.
     try{
       w.openExam('ai103');
-      w.__app.pos=0;
+      // Order-independent: look positions up by n (banks are newest-first since 2026-12-24).
+      w.__app.pos=w.__app.order.indexOf(1);
       $('fc-show').click();
       chk($('fc-exp').textContent.includes('Prompt Shields'),'ai103 q1 backfilled explanation');
-      w.__app.pos=12;
+      w.__app.pos=w.__app.order.indexOf(13);
       $('fc-show').click();
       chk($('fc-exp').textContent.includes('tool_choice'),'ai103 q13 backfilled explanation');
-      w.__app.pos=18;
+      w.__app.pos=w.__app.order.indexOf(19);
       $('fc-show').click();
       chk($('fc-ans').textContent.includes('Correct: B'),'ai103 q19 answer key');
       chk($('fc-exp').textContent.includes('temperature'),'ai103 q19 explanation');
-      w.__app.pos=19;
+      w.__app.pos=w.__app.order.indexOf(20);
       $('fc-show').click();
       chk($('fc-exp').textContent.includes('quality gate'),'ai103 q20 explanation');
       chk(!$('fc-exp').textContent.includes('â'),'ai103 q20 mojibake');
@@ -140,7 +141,7 @@ frame.onload=()=>{
     try{
       w.openExam('ai103');
       $('f-auto').click(); // on (this exam starts with the filter off)
-      w.__app.pos=27;
+      w.__app.pos=w.__app.order.indexOf(28);
       const got=[...$('fc-opts').querySelectorAll('.opt .k')].map(el=>el.textContent);
       chk(w.__app.cur.answer==='AC','ai103 q28 answer key changed: '+w.__app.cur.answer);
       chk(got.join('')==='AC','ai103 q28 answers-on choices: '+got.join('')+' want AC');
