@@ -327,19 +327,23 @@ def main():
             report.append(f'REVIEW: src q{src["n"]} weak match local n={best_local[1]} '
                           f'(sim={best_local[0]:.3f}) — not appended')
             continue
-        # dedupe against already-accepted candidates
+        # dedupe against already-accepted candidates; forced appends were
+        # hand-reviewed as distinct and bypass this too (family-preamble
+        # inflation can exceed the threshold between genuinely different
+        # questions, e.g. CCAO-F q57 diagnostic-steps vs q92 evaluation-checklist)
         dup = False
-        for c in candidates:
-            if similarity(st, content_tokens(src_stem(c['src']))) >= DUP_THRESHOLD:
-                dup = True
-                report.append(f'skip-append: src q{src["n"]} dup of src q{c["src"]["n"]}')
-                break
+        if src['n'] not in force_append:
+            for c in candidates:
+                if similarity(st, content_tokens(src_stem(c['src']))) >= DUP_THRESHOLD:
+                    dup = True
+                    report.append(f'skip-append: src q{src["n"]} dup of src q{c["src"]["n"]}')
+                    break
         if dup:
             continue
         candidates.append({'src': src, 'tokens': st})
 
-    # assign n: after max(n), order-aware
-    max_n = max(q['n'] for q in qs)
+    # assign n: after max(n), order-aware (default=0 for freshly scaffolded empty banks)
+    max_n = max((q['n'] for q in qs), default=0)
     ns_sorted = [q['n'] for q in qs]
     descending = len(ns_sorted) > 1 and ns_sorted[0] > ns_sorted[-1]
     new_entries = []

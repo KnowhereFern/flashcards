@@ -11,6 +11,7 @@ Banks are stored **newest-first** (descending `n`) since 2026-12-24 (`tools/orde
 | CCA-F / CCAR-F (Anthropic) | 134/134 | 134 (ExamCademy, re-verified 2026-12-24) | itexams dump (2026-11-09) + all 134 explanations backfilled 2026-12-05; **re-verified no-op 2026-12-24**; official Exam Guide v1.2 (Dec 2026) post-dates the bank (built vs v1.0) |
 | AI-500 (Microsoft Foundry multi-agent) | 102/102 filled-exp 98 | 110 (ExamCademy numbered; 98 public, rest pipeline-gated) | ExamCademy + cross-checks; **re-synced 2026-12-24**: 2 consolidations (127→119, 142→128), n=140 fixed A→ABE; unmatched locals n=2,136,143,145 kept exp-less |
 | AI-103 (Microsoft Azure AI apps & agents) | 175/175 filled | 185 (ExamCademy numbered; 167 public) | ExamCademy harvests 2026-11-16/19 + backfills; **re-synced 2026-12-24**: 7 consolidations, n=109 fixed D→A; 12 unmatched locals kept as-is |
+| CCAO-F (Anthropic, official code CCAO-F) | 117/117 filled | 216 (ExamCademy numbered; 117 public, 120–240 pipeline-gated) | **first banked 2026-12-24 via `tools/newexam.py`** (search → scaffold → harvest → merge → order); all 117 with answers + explanations; intra-pool family pairs (q57/78/90/92/104) hand-reviewed distinct and force-appended |
 | CIS-DF (ServiceNow CMDB/CSDM) | 249/249 — 2 gaps (n=140,144) | 275 (248 public + pipeline-gated) | itexams/GitHub pools ∪ ExamCademy; **re-synced 2026-12-24**: 9 drops into 8 keeps, 1 append (q214→n=276); legacy gaps n=140/144 documented |
 
 ## Where the questions live (ranked by usefulness)
@@ -46,6 +47,15 @@ Banks are stored **newest-first** (descending `n`) since 2026-12-24 (`tools/orde
 - Similarity: normalized word-token intersection / min-set, duplicate threshold 0.62, review anything 0.55–0.75.
 - Domain field ← ExamCademy topic badges; store `exp` (explanation) on entries that have one.
 - **Cross-check before merging**: `tools/xcheck.py <exam>` reports coverage + content-based answer agreement for every staged third-party source and emits a REFRESH SIGNAL (unmatched dump-source questions = merge candidates; `nature:"practice"` sources are coverage-only). Compare keys by choice TEXT, never letters — sources reorder choices.
+
+## Adding a NEW exam (repeatable onboarding)
+
+`tools/newexam.py <id> --provider <p> --slug <s> [--search] [--scaffold]`:
+1. `--search` probes candidate sources (ExamCademy index + claimed count, itexams, ExamTopics, GitHub repo search) and prints web-search templates; pick extraction targets from the hits.
+2. `--scaffold` writes `data-<id>.js` (EXAM_DATA registration, empty questions), adds the `index.html` `<script>` tag with the current `?v=`, and adds an `xcheck-sources.json` entry. Idempotent.
+3. Extract + verify with the standard pipeline: `harvest.py <p> <s> <maxN> --out .cache/<id>-pool.json` → `xcheck.py <id>` → `analyze.py` → `merge.py --apply` (force-append hand-reviewed family pairs with `--append-srcs`; forced appends also bypass intra-candidate dedupe) → `order-banks.py ../data-<id>.js --apply`.
+4. Register in README + this file's bank table; bump `sw.js` VER / `?v=` if the shell or data tags changed; `bash tests/run.sh`; commit + push.
+Caveats: empty banks are supported end-to-end (merge.py `default=0`); ExamCademy pipeline-gating means the first harvest may cover only ~half the claimed total (CCAO-F: 117/216); re-harvest later to pick up gated slots.
 
 ## Re-scrape triggers
 

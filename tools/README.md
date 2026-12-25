@@ -16,6 +16,7 @@ upstream dump sources. Workflow and merge rules live in
 | `review-dupes.py` / `review-dupes2.py` | Dump near-dupe pairs for hand review; `2` strips scenario/case-study preambles first so family inflation doesn't mask true dupes |
 | `dump-detail.py` | Print full local questions (or best-matching locals for a source n) for side-by-side review |
 | `order-banks.py` | Reorder a bank's `order` array (default: newest-first, descending n) — `--apply` writes |
+| `newexam.py` | Onboard a NEW exam: `--search` probes sources (ExamCademy/itexams/ExamTopics/GitHub), `--scaffold` writes `data-<id>.js` + index.html tag + xcheck entry; prints the remaining pipeline steps |
 | `.cache/` | Working cache (gitignored): harvested page HTML, pool JSONs, analyses, xrefs, pre-merge backups, quota state |
 
 ## merge.py decision flags
