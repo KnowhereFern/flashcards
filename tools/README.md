@@ -62,6 +62,36 @@ Re-running `harvest.py` is safe and resumable: cached pages are skipped unless
 `--fresh` is passed (pass `--fresh` for a monthly re-sync so changed/new
 questions are picked up).
 
+## Source cross-check (xcheck.py)
+
+`python3 xcheck.py <exam>` is the repeatable "is our bank still the best / most
+complete bank?" check, usable for any exam on demand or during a refresh:
+
+- Matches every staged third-party source question to the bank (same ≥0.62
+  threshold as merge.py) and compares answer keys **by choice TEXT, not
+  letters** — sources reorder choices; letter-key comparison produced 82 false
+  disagreements against SandeepRana1001 on 2026-12-24 (content-based: 110/126).
+- Sources are declared per exam in `xcheck-sources.json` (paths relative to
+  `tools/`). `"nature": "practice"` marks original (non-dump) practice sets
+  (SNReady, quizmill, Winding-Labs): coverage is informational and their
+  unmatched questions are NOT refresh candidates.
+- **REFRESH SIGNAL**: unmatched > 0 on dump-nature sources → harvest/merge
+  candidates; disagreement lines → conflict-review candidates. "none" → the
+  bank already covers every staged dump-source question.
+- The format-agnostic sniffer reads stems from `q/question/text/stem/stemRaw/
+  prompt`, choices from dicts or lists (str / `{letter|label|id,text}`), and
+  keys from `answer/answers/correct/correct_answers/correctKey` as letters,
+  0-based indexes, option ids, concatenated (`"BC"`) or comma-joined (`"B,C"`).
+  `.js` quiz files (`const X = [...]`, unquoted keys) parse via
+  key-quoting + `ast.literal_eval`.
+- Reports also land in `.cache/<exam>-xcheck.txt`.
+
+Staging a new source for an exam (ai-500/ai-103 have none staged yet): fetch a
+free/partial set into `.cache/` — itexams pages within quota, GitHub pool JSONs,
+`arvind88765/examtopics-scraper` for ungated ExamTopics community answers, or
+SNReady open data (`snready.com/open-data/questions.json`) — then add an entry
+to `xcheck-sources.json`. freecram/certlibrary CIS pages 404'd on 2026-12-24.
+
 ## Cadence
 
 Exam dumps grow. Suggested: re-harvest monthly (ExamCademy first, itexams as

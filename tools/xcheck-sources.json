@@ -1,0 +1,27 @@
+{
+  "cis-df": {
+    "bank": "../data-cisdf.js",
+    "sources": [
+      { "name": "IvanBBaev", "path": ".cache/ivanbbaev-questions.json" },
+      { "name": "SandeepRana1001", "path": ".cache/sandeep-quiz.js" },
+      { "name": "itexams Q1-30", "path": ".cache/CIS-DF-itexams.json" },
+      { "name": "SNReady open-data", "path": ".cache/snready-questions.json", "filter_key": "certification", "filter_val": "CIS-DF", "nature": "practice" }
+    ]
+  },
+  "ccaf": {
+    "bank": "../data-ccaf.js",
+    "sources": [
+      { "name": "itexams CCAR-F Q1-30", "path": ".cache/CCAR-F-itexams.json" },
+      { "name": "quizmill", "path": ".cache/quizmill-questions.json", "filter_key": "id_prefix", "filter_val": "ccar-f", "nature": "practice" },
+      { "name": "Winding-Labs", "path": ".cache/windinglabs-questions.json", "nature": "practice" }
+    ]
+  },
+  "ai-500": {
+    "bank": "../data-ai500.js",
+    "sources": []
+  },
+  "ai-103": {
+    "bank": "../data-ai103.js",
+    "sources": []
+  }
+}

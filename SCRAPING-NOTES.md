@@ -29,7 +29,8 @@ Banks are stored **newest-first** (descending `n`) since 2026-12-24 (`tools/orde
    - Login via curl POST works (`act=login`, email + pass). Registration needs an emailed 6-digit code → `/resend-activation/` POST binds the email to the session → `/signup/?mode=verify` POST `act=verifyCode` + `vfcode1..6` → login.
    - Per-question **discussion pages are ungated** (`/discussions/<vendor>/view/<id>-exam-<exam>-topic-<t>-question-<n>-discussion/`) and carry question text + community answers, but they're only discoverable via the activity-sorted listing (spread over 1551 pages for Microsoft) or search engines (DDG rate-limits hard, Bing needs a real browser).
 4. **edudump** (examtopics mirror) — 8 q/page, reCAPTCHA v2 (auto-passes in a real browser) alternating with an image captcha (OCR-able), then "FREE VERSION LIMIT REACHED" after ~3 pages/day/IP. Free demo PDF at `/demo/<EXAM>.pdf` (POST `getpdf=1` after the 5s interstitial) — 8–20 questions.
-5. **freecram / certlibrary / Braindump2go (examgod.com images) / GitHub pools** — partial free sets, good for cross-validation. Known pool repos: `IvanBBaev/CIS-DF` (192 q JSON + PDF), `SandeepRana1001/ServiceNow-CIS-DF-Prep-Quiz` (70 q), single-file quiz apps (`Joseag2598`, `godwincjh`, `MaxiGonzalez`).
+5. **freecram / certlibrary / Braindump2go (examgod.com images) / GitHub pools** — partial free sets, good for cross-validation. Known pool repos: `IvanBBaev/CIS-DF` (192 q JSON + PDF), `SandeepRana1001/ServiceNow-CIS-DF-Prep-Quiz` (70→136 q; JS `const QUIZ_DATA`, unquoted keys — parse with key-quoting + `ast.literal_eval`), `jessems/servicenow-certification-questions` (SNReady open data, CC BY 4.0, 202 q incl. 7 CIS-DF — **original AI-drafted practice questions, not exam dumps**; per-option wrong-answer explanations + doc refs; also `snready.com/open-data/questions.json`), `arvind88765/examtopics-scraper` (raw-HTTP ExamTopics discussion scraper; can emit `CIS-DF questions.json` with community answers as an ungated tie-break source). Single-file quiz apps (`Joseag2598`, `godwincjh`, `MaxiGonzalez`).
+   - **Compare answers by choice TEXT, not letters** — sources reorder choices; letter-key comparison produced 82 false "disagreements" vs Sandeep in the 2026-12-24 check (content-based: 110/126 agree).
 
 ## Tooling that worked
 
@@ -44,6 +45,7 @@ Banks are stored **newest-first** (descending `n`) since 2026-12-24 (`tools/orde
 - Existing entries keep their answers; only fill answers into entries that lack one.
 - Similarity: normalized word-token intersection / min-set, duplicate threshold 0.62, review anything 0.55–0.75.
 - Domain field ← ExamCademy topic badges; store `exp` (explanation) on entries that have one.
+- **Cross-check before merging**: `tools/xcheck.py <exam>` reports coverage + content-based answer agreement for every staged third-party source and emits a REFRESH SIGNAL (unmatched dump-source questions = merge candidates; `nature:"practice"` sources are coverage-only). Compare keys by choice TEXT, never letters — sources reorder choices.
 
 ## Re-scrape triggers
 
