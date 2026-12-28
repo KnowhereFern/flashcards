@@ -12,10 +12,12 @@ Flashcard study app for four certification exams, served via GitHub Pages:
 
 **Study it here:** https://knowherefern.github.io/flashcards/ — on iPhone, open in Safari and use Share > Add to Home Screen. It installs as an app with its own icon, runs offline, and resumes where you left off.
 
+**CIS-DF Study Kit tile:** the exam picker also links to the companion study kit app at `/cisdf-study-kit.html` (interactive study guide, flashcards, cheat sheet, CSDM 5 model, filterable practice questions, and a timed practice exam). It opens in its own tab/window and is precached by the service worker for offline use on the go.
+
 ## PWA
 
 - **Installable** — web manifest + service worker (`sw.js`); Add to Home Screen on iOS gives a standalone app with the flashcards icon, no browser chrome
-- **Offline** — app shell and icons are precached; question data is cached on first load and refreshed in the background (stale-while-revalidate); bump `VER` in `sw.js` when changing the shell
+- **Offline** — app shell, icons, and the CIS-DF study kit (`cisdf-study-kit.html`) are precached; question data is cached on first load and refreshed in the background (stale-while-revalidate); bump `VER` in `sw.js` when changing the shell
 - **Offline question/answer images** — remote question and answer images have a long HTTP cache; they are warmed in the background when you open an exam on a non-slow connection and get an offline placeholder if they were never cached
 - **Resume** — the last-open exam, position, shuffle order, and revealed card are saved to localStorage and restored on load (or after force-quitting/reinstalling… well, until iOS evicts storage — export/import is the backup)
 

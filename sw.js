@@ -1,8 +1,9 @@
 /* Cert Flashcards service worker — offline app shell + stale-while-revalidate data */
-const VER = 'v2026-12-24b';
+const VER = 'v2026-12-28a';
 const SHELL = [
   './',
   './index.html',
+  './cisdf-study-kit.html',
   './manifest.webmanifest',
   './icon.svg',
   './icon-192.png',

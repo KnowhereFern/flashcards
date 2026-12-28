@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Flashcards">
 <meta name="theme-color" content="#0e1116">
-<meta name="app-version" content="v2026-12-24b">
+<meta name="app-version" content="v2026-12-28a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -42,7 +42,8 @@ button.on{background:#2a2110;border-color:var(--warn);color:var(--warn);font-wei
 .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),#7fd0ff);width:0;transition:.25s}
 /* exam picker */
 .tiles{display:grid;grid-template-columns:1fr;gap:12px;margin-top:8px}
-.tile{display:block;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;transition:.15s;color:var(--ink);width:100%}
+.tile{display:block;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;transition:.15s;color:var(--ink);width:100%;text-decoration:none}
+.tile:hover{border-color:#3a4654}
 .tile:active{transform:scale(.99)}
 .tile h2{margin:6px 0 6px;font-size:18px}
 .tile p{margin:0;color:var(--mut);font-size:14px}
@@ -165,11 +166,11 @@ kbd{background:#232c37;border:1px solid var(--line);border-bottom-width:2px;bord
 </div>
 
 </div>
-<script src="data-ccaf.js?v=20261224b"></script>
-<script src="data-ai500.js?v=20261224b"></script>
-<script src="data-cisdf.js?v=20261224b"></script>
-  <script src="data-ai103.js?v=20261224b"></script>
-<script src="data-ccao-f.js?v=20261224b"></script>
+<script src="data-ccaf.js?v=20261228a"></script>
+<script src="data-ai500.js?v=20261228a"></script>
+<script src="data-cisdf.js?v=20261228a"></script>
+  <script src="data-ai103.js?v=20261228a"></script>
+<script src="data-ccao-f.js?v=20261228a"></script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -225,13 +226,18 @@ let byN={}, order=[], pos=0, revealed=false, autoAns=false;
 
 /* ---------- exam picker ---------- */
 function buildTiles(){
-  $('exam-tiles').innerHTML=Object.entries(REG).map(([id,e])=>`
+  const kit=`<a class="tile" href="cisdf-study-kit.html" target="_blank" rel="noopener">
+      <span class="code">CIS-DF · Study Kit</span>
+      <h2>CIS-Data Foundations Study Kit</h2>
+      <p>Interactive study guide, flashcards, cheat sheet, CSDM 5 model, practice questions &amp; timed practice exam</p>
+    </a>`;
+  $('exam-tiles').innerHTML=kit+Object.entries(REG).map(([id,e])=>`
     <button class="tile" data-exam="${id}">
       <span class="code">${esc(e.exam.code)}</span>
       <h2>${esc(e.exam.title)}</h2>
       <p>${esc(e.exam.subtitle)} · ${e.questions.length} questions${e.contexts&&e.contexts.length?` · ${e.contexts.length} case studies`:''}</p>
     </button>`).join('');
-  $('exam-tiles').querySelectorAll('.tile').forEach(b=>b.onclick=()=>openExam(b.dataset.exam));
+  $('exam-tiles').querySelectorAll('button.tile').forEach(b=>b.onclick=()=>openExam(b.dataset.exam));
 }
 function openExam(id){
   const e=REG[id];
