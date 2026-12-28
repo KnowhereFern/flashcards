@@ -11,7 +11,7 @@ Banks are stored **newest-first** (descending `n`) since 2026-12-24 (`tools/orde
 | CCA-F / CCAR-F (Anthropic) | 134/134 | 134 (ExamCademy, re-verified 2026-12-24) | itexams dump (2026-11-09) + all 134 explanations backfilled 2026-12-05; **re-verified no-op 2026-12-24**; official Exam Guide v1.2 (Dec 2026) post-dates the bank (built vs v1.0) |
 | AI-500 (Microsoft Foundry multi-agent) | 102/102 filled-exp 98 | 110 (ExamCademy numbered; 98 public, rest pipeline-gated) | ExamCademy + cross-checks; **re-synced 2026-12-24**: 2 consolidations (127→119, 142→128), n=140 fixed A→ABE; unmatched locals n=2,136,143,145 kept exp-less |
 | AI-103 (Microsoft Azure AI apps & agents) | 175/175 filled | 185 (ExamCademy numbered; 167 public) | ExamCademy harvests 2026-11-16/19 + backfills; **re-synced 2026-12-24**: 7 consolidations, n=109 fixed D→A; 12 unmatched locals kept as-is |
-| CCAO-F (Anthropic, official code CCAO-F) | 117/117 filled | 216 (ExamCademy numbered; 117 public, 120–240 pipeline-gated) | **first banked 2026-12-24 via `tools/newexam.py`** (search → scaffold → harvest → merge → order); all 117 with answers + explanations; intra-pool family pairs (q57/78/90/92/104) hand-reviewed distinct and force-appended |
+| CCAO-F (Anthropic, Claude Certified Associate — Foundations; official code CCAO-F) | 117/117 filled | 216 (ExamCademy numbered; 117 public, 120–240 pipeline-gated) | **first banked 2026-12-24 via `tools/newexam.py`** (search → scaffold → harvest → merge → order); all 117 with answers + explanations; intra-pool family pairs (q57/78/90/92/104) hand-reviewed distinct and force-appended; card subtitle corrected 2026-12-28 (was mislabeled "Claude Certified Architect") |
 | CIS-DF (ServiceNow CMDB/CSDM) | 249/249 — 2 gaps (n=140,144) | 275 (248 public + pipeline-gated) | itexams/GitHub pools ∪ ExamCademy; **re-synced 2026-12-24**: 9 drops into 8 keeps, 1 append (q214→n=276); legacy gaps n=140/144 documented |
 
 ## Where the questions live (ranked by usefulness)
@@ -62,6 +62,13 @@ Caveats: empty banks are supported end-to-end (merge.py `default=0`); ExamCademy
 - AI-500 is brand new — dumps grow; ExamCademy now numbers to 110 with 98 public. Re-harvest monthly.
 - CIS-DF: itexams claims ~290 q; ExamCademy 275 (248 public). We hold 249. The gap is retired variants + pipeline-gated slots — verify before chasing.
 - CCA-F: official Exam Guide v1.2 (Dec 2026) vs the bank's v1.0 base — check for new/changed questions on the next re-scrape.
+
+## 2026-12-28 card metadata fix — CCAO-F naming
+
+- CCAO-F is **Claude Certified Associate — Foundations** (Anthropic's business-user exam), not a second Architect exam. The only Architect – Foundations exam is **CCAR-F / CCA-F**.
+- Verified against Pearson VUE's Claude Certification Program list (last updated 2026-12-10: Claude Certified Associate - Foundations (CCAO-F), Claude Certified Architect - Foundations (CCAR-F)) and ExamCademy cached pages (`anthropic/ccao-f` breadcrumb: "CCAO-F: Claude Certified Associate — Foundations"; `anthropic/ccar-f`: "CCAR-F: Claude Certified Architect — Foundations").
+- The `ccao-f` card was scaffolded 2026-12-24 with the subtitle "Claude Certified Architect (official code: CCAO-F)" — corrected to "Claude Certified Associate – Foundations (official code: CCAO-F)". No exam codes or question data were mixed up: the two banks map to their correct ExamCademy slugs and have zero cross-bank duplicate stems (max Jaccard token overlap 0.18 — generic scenario phrasing only). Banks stay separate (different exams).
+- Versions bumped: `sw.js` `VER` → `v2026-12-28b`; `index.html` `app-version` + data `?v=` → `20261228b`.
 
 ## 2026-12-24 merge log — four-bank re-sync
 
