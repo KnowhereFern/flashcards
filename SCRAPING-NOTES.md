@@ -1,6 +1,6 @@
 # Cert question-dump sources & scraping playbook
 
-Last full update: **2026-12-24** (four-bank re-sync: consolidation of duplicates, answer-key fixes, newest-first reorder; see the 2026-12-24 merge log below). Previous full update: 2026-12-05. Read this before re-scraping.
+Last full update: **2026-12-24** (four-bank re-sync: consolidation of duplicates, answer-key fixes, newest-first reorder; see the 2026-12-24 merge log below). Previous full update: 2026-12-05. Last incremental update: **2026-12-30** — CCA-F +3 ExamTopics questions (n=135–137; see the 2026-12-30 log below). Read this before re-scraping.
 
 ## Current bank status
 
@@ -8,7 +8,7 @@ Banks are stored **newest-first** (descending `n`) since 2026-12-24 (`tools/orde
 
 | Exam | Bank | Canonical pool | Filled from |
 |---|---|---|---|
-| CCA-F / CCAR-F (Anthropic) | 134/134 | 134 (ExamCademy, re-verified 2026-12-24) | itexams dump (2026-11-09) + all 134 explanations backfilled 2026-12-05; **re-verified no-op 2026-12-24**; official Exam Guide v1.2 (Dec 2026) post-dates the bank (built vs v1.0) |
+| CCA-F / CCAR-F (Anthropic) | 137/137 | 134 ExamCademy (re-verified 2026-12-24) + 3 ExamTopics threads (Dec 22 2026 snapshot) | itexams dump (2026-11-09) + all 134 explanations backfilled 2026-12-05; **re-verified no-op 2026-12-24**; 3 ExamTopics-thread questions appended 2026-12-30 (n=135–137, community answers — see log); official Exam Guide v1.2 (Dec 2026) post-dates the bank (built vs v1.0) |
 | AI-500 (Microsoft Foundry multi-agent) | 102/102 filled-exp 98 | 110 (ExamCademy numbered; 98 public, rest pipeline-gated) | ExamCademy + cross-checks; **re-synced 2026-12-24**: 2 consolidations (127→119, 142→128), n=140 fixed A→ABE; unmatched locals n=2,136,143,145 kept exp-less |
 | AI-103 (Microsoft Azure AI apps & agents) | 175/175 filled | 185 (ExamCademy numbered; 167 public) | ExamCademy harvests 2026-11-16/19 + backfills; **re-synced 2026-12-24**: 7 consolidations, n=109 fixed D→A; 12 unmatched locals kept as-is |
 | CCAO-F (Anthropic, Claude Certified Associate — Foundations; official code CCAO-F) | 117/117 filled | 216 (ExamCademy numbered; 117 public, 120–240 pipeline-gated) | **first banked 2026-12-24 via `tools/newexam.py`** (search → scaffold → harvest → merge → order); all 117 with answers + explanations; intra-pool family pairs (q57/78/90/92/104) hand-reviewed distinct and force-appended; card subtitle corrected 2026-12-28 (was mislabeled "Claude Certified Architect") |
@@ -61,7 +61,17 @@ Caveats: empty banks are supported end-to-end (merge.py `default=0`); ExamCademy
 
 - AI-500 is brand new — dumps grow; ExamCademy now numbers to 110 with 98 public. Re-harvest monthly.
 - CIS-DF: itexams claims ~290 q; ExamCademy 275 (248 public). We hold 249. The gap is retired variants + pipeline-gated slots — verify before chasing.
-- CCA-F: official Exam Guide v1.2 (Dec 2026) vs the bank's v1.0 base — check for new/changed questions on the next re-scrape.
+- CCA-F: official Exam Guide v1.2 (Dec 2026) vs the bank's v1.0 base — check for new/changed questions on the next re-scrape. ExamTopics ccar-f is now 137 q (Dec 22 2026) vs ExamCademy 134; the 3 ExamTopics-only questions are in the bank (n=135–137, community answers) — re-check ExamCademy to upgrade them to verified source-backed answers/explanations.
+
+## 2026-12-30 update — CCA-F +3 ExamTopics questions (n=135–137)
+
+- Source: ARTEX task #20 extraction of the ExamTopics CCAR-F free surface (snapshot Dec 22 2026, 137 Questions): `ccar-f-examtopics-native.json` (q1–30 official), `ccar-f-discussions.json` (134 threads / 237 comments, labels 1–137 missing 68,85,90), `ccar-f-merged.json` (225 records), `ccar-f-crossmatch.json`, `ccar-f-coverage-report.md`.
+- Cross-check vs the 134-question bank by choice text: ExamTopics q1–30 official answers vs bank **30/30 agree** (0 conflicts); 131/134 bank questions match discussion-thread questions; 132/134 match merged records (the other 2, n=48 and n=106, matched nothing; n=17 matched only a practice-pool question).
+- 3 discussion threads matched no bank card — q57 (JSON schema/tool_use), q58 (validation-error correction request), q134 (retry least effective for missing external data). Appended as **n=135–137** in that order with answers **D, D, B** from the thread comments (2/1/1 comments; no official key — ExamTopics free tier ends at q30; `suggested_answer` null throughout). Explanations written from those comments. Domain = Domain 4 · Prompt Engineering & Structured Output (same scenario family as n=94–114).
+- Union check: 134 bank + 3 thread-only = **137** = ExamTopics total. Thread labels 68, 85, 90 have no threads.
+- **Not merged** (practice sets, not exam dumps): paullarionov 60 q ("Free practice tests… 260 explained questions"), mrKindly 60 q ("Exam Prep & Practice Questions"; 26/60 overlap the bank), OlivierAlter 1 markdown doc. ExamCademy `anthropic/ccar-f` still shows **134** (checked 2026-12-30); itexams/quizmill/Winding-Labs unchanged.
+- CCAO-F unchanged (no new data extracted for it).
+- Versions bumped: `sw.js` `VER` → `v2026-12-30a`; `index.html` `app-version` + data `?v=` → `20261230a`.
 
 ## 2026-12-28 card metadata fix — CCAO-F naming
 

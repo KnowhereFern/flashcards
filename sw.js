@@ -1,5 +1,5 @@
 /* Cert Flashcards service worker — offline app shell + stale-while-revalidate data */
-const VER = 'v2026-12-28b';
+const VER = 'v2026-12-30a';
 const SHELL = [
   './',
   './index.html',
